@@ -32,3 +32,8 @@
 protected FileSystem doCreateFileSystem(final FileName name, final FileSystemOptions fileSystemOptions)
 
 4.再由FileSystem 获得FileObject 
+
+由于FileSystemManager 全局唯一，由VFS创建的单体，所以FileProvider也是单体，AbstractOriginatingFileProvider getFileSystem ， 添加了synchronized 标记；  protected synchronized FileSystem getFileSystem ；
+
+部分代码可以修改：AbstractFileProvider中的filesystem CACHE可以使用ConcurrentMap替换原来的Map ，代码中加synchronized 的可以去掉synchronized 
+Map<FileSystemKey, FileSystem> fileSystems = new TreeMap<FileSystemKey, FileSystem>();
